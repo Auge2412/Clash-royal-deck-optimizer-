@@ -17,6 +17,8 @@ function normalizeTag(value) {
 }
 
 const server = http.createServer(async (req, res) => {
+  const pathname = new URL(req.url || "/", "http://localhost").pathname;
+
   if (req.method === "OPTIONS") {
     res.writeHead(204, {
       "access-control-allow-origin": "*",
@@ -26,7 +28,7 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
 
-  if (req.method === "GET" && (req.url === "/" || req.url === "/health")) {
+  if (req.method === "GET" && (pathname === "/" || pathname === "/health")) {
     return send(res, 200, {
       status: "ok",
       service: "clash-royale-deck-optimizer-api",
@@ -34,7 +36,7 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  const match = req.url?.match(/^\/api\/players\/([^/?]+)$/);
+  const match = pathname.match(/^\/api\/players\/([^/]+)$/);
   if (req.method !== "GET" || !match) {
     return send(res, 404, { error: "not_found" });
   }
