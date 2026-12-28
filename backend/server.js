@@ -26,6 +26,14 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
 
+  if (req.method === "GET" && (req.url === "/" || req.url === "/health")) {
+    return send(res, 200, {
+      status: "ok",
+      service: "clash-royale-deck-optimizer-api",
+      apiConfigured: Boolean(TOKEN)
+    });
+  }
+
   const match = req.url?.match(/^\/api\/players\/([^/?]+)$/);
   if (req.method !== "GET" || !match) {
     return send(res, 404, { error: "not_found" });
@@ -65,6 +73,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
   console.log(`Clash Royale API backend listening on port ${PORT}`);
 });
