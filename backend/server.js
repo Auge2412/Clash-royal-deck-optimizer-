@@ -1,7 +1,8 @@
 import http from "node:http";
 
 const PORT = Number(process.env.PORT || 8080);
-const TOKEN = process.env.SUPERCELL_API_TOKEN;
+const TOKEN = process.env.SUPERCELL_API_TOKEN || process.env.CLASH_ROYALE_API_KEY;
+const API_BASE_URL = "https://proxy.royaleapi.dev/v1";
 
 function send(res, status, body) {
   res.writeHead(status, {
@@ -32,7 +33,8 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, {
       status: "ok",
       service: "clash-royale-deck-optimizer-api",
-      apiConfigured: Boolean(TOKEN)
+      apiConfigured: Boolean(TOKEN),
+      apiProvider: "Supercell via RoyaleAPI proxy"
     });
   }
 
@@ -42,7 +44,10 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (!TOKEN) {
-    return send(res, 503, { error: "api_not_configured", message: "The server owner must configure SUPERCELL_API_TOKEN." });
+    return send(res, 503, {
+      error: "api_not_configured",
+      message: "Configure SUPERCELL_API_TOKEN (or CLASH_ROYALE_API_KEY) as a private Railway variable."
+    });
   }
 
   const tag = normalizeTag(decodeURIComponent(match[1]));
@@ -52,7 +57,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     const encodedTag = encodeURIComponent("#" + tag);
-    const upstream = await fetch(`https://api.clashroyale.com/v1/players/${encodedTag}`, {
+    const upstream = await fetch(`${API_BASE_URL}/players/${encodedTag}`, {
       headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/json" },
       signal: AbortSignal.timeout(10000)
     });
