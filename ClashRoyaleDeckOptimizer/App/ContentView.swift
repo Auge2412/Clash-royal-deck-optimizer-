@@ -92,12 +92,12 @@ struct ContentView: View {
                         if upgrades.isEmpty {
                             emptyPanel("KEINE DATEN", message: "Lade zuerst dein Spielerprofil. Danach sortieren wir Karten mit Level-Potenzial.")
                         } else {
-                            ForEach(Array(upgrades.prefix(25).enumerated()), id: \.element.id) { index, item in
+                            ForEach(upgrades.prefix(25)) { item in
                                 panel {
                                     HStack(spacing: 12) {
                                         ZStack {
-                                            Circle().fill(index < 3 ? RoyaleStyle.gold : Color.white.opacity(0.10)).frame(width: 38, height: 38)
-                                            Text("#\(index + 1)").font(.system(size: 13, weight: .black, design: .rounded)).foregroundStyle(index < 3 ? RoyaleStyle.midnight : .white)
+                                            Circle().fill(item.priority >= 70 ? RoyaleStyle.gold : Color.white.opacity(0.10)).frame(width: 38, height: 38)
+                                            Image(systemName: "arrow.up").font(.system(size: 13, weight: .black)).foregroundStyle(item.priority >= 70 ? RoyaleStyle.midnight : .white)
                                         }
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text(item.cardName).font(.system(size: 14, weight: .bold, design: .rounded)).foregroundStyle(.white)
