@@ -1,20 +1,30 @@
 # Clash Royale Deck Optimizer
 
-Native iOS app starter built with SwiftUI.
+SwiftUI iOS app for player-specific Clash Royale deck analysis.
 
-## Features planned
-- Each player enters their own Clash Royale player tag.
-- Import the player's unlocked cards and card levels through the official Clash Royale API.
-- Recommend decks based on card levels, deck roles, synergy, and the current verified meta.
-- Explain deck strategy and prioritize useful card upgrades.
+## Implemented
+- Each player enters their own player tag; no personal tag is hardcoded.
+- Secure backend proxy calls RoyaleAPI with a server-side token.
+- Player profile, trophies, unlocked card names, levels and available elixir costs are loaded.
+- Deck screen recommends an 8-card deck using unlocked cards, levels, role coverage and selected play style.
+- Upgrade screen ranks cards with remaining level potential.
+- Clash Royale-inspired dark arena, gold, blue and card-panel visual style.
 
-## Current implementation status
-This repository contains the initial SwiftUI app foundation and local prototype scoring only. Live player data and current-meta recommendations are not active until a secure backend/API integration is configured.
+## Current limitations
+- Deck scoring is a transparent heuristic, not a verified live-meta model.
+- Card-role classification is name-based and should be refined with verified card metadata.
+- Meta rankings, matchup statistics, card evolution state, and deck win-rate evidence are not yet integrated.
+- The API response depends on the configured RoyaleAPI proxy credential and upstream data availability.
 
-## Requirements
-- Xcode 15+
-- iOS 17+
-- Swift 5
+## Backend
+Deploy the `backend` directory on Railway. Keep `CLASH_ROYALE_API_KEY` or `SUPERCELL_API_TOKEN` as a private Railway variable. Never commit the token.
 
-## Security
-Never commit a Supercell API token into this public repository or embed it in the iOS app. Use a secure backend to call the official API.
+## Build
+The iOS project uses XcodeGen (`project.yml`). On a Mac:
+```sh
+brew install xcodegen
+xcodegen generate
+xcodebuild -project ClashRoyaleDeckOptimizer.xcodeproj -scheme ClashRoyaleDeckOptimizer -destination 'generic/platform=iOS Simulator' build
+```
+
+GitHub Actions also builds the iOS Simulator target on pushes to `main`.
