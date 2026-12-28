@@ -24,23 +24,24 @@ jobs:
           echo "Runner name: $RUNNER_NAME"
 
   macos-preflight:
-    name: macOS runner diagnostic
+    name: Intel macOS runner diagnostic
     needs: actions-preflight
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 10
     steps:
-      - name: Confirm macOS runner
+      - name: Confirm Intel macOS runner
         run: |
-          echo "macOS hosted runner started successfully."
+          echo "Intel macOS hosted runner started successfully."
           echo "Runner OS: $RUNNER_OS"
           echo "Runner name: $RUNNER_NAME"
+          uname -m
           sw_vers
           xcodebuild -version
 
   build:
     name: Build iOS Simulator app
     needs: macos-preflight
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - name: Checkout
