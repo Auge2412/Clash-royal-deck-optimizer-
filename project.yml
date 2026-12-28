@@ -1,0 +1,19 @@
+name: ClashRoyaleDeckOptimizer
+options:
+  bundleIdPrefix: de.auge2412
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  ClashRoyaleDeckOptimizer:
+    type: application
+    platform: iOS
+    sources:
+      - path: ClashRoyaleDeckOptimizer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.auge2412.ClashRoyaleDeckOptimizer
+        PRODUCT_NAME: Clash Royale Deck Optimizer
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Clash Royale Optimizer
